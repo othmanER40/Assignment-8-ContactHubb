@@ -44,49 +44,147 @@
         </div>
       </div>
     </nav>
-<section class="stats my-4">
-  <div class="container">
-    <div class="row g-3">
-      
-      <div class="col-6 col-md-4">
-        <div class="total d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100">
-          <div class="stats-icon d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0">
-            <i class="fa-solid fa-users"></i>
+    <section class="stats my-4">
+      <div class="container">
+        <div class="row g-3">
+          <div class="col-6 col-md-4">
+            <div
+              class="total d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100"
+            >
+              <div
+                class="stats-icon d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0"
+              >
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="stats-text">
+                <p class="mb-0 text-uppercase text-muted fw-semibold small">
+                  Total
+                </p>
+                <strong class="fs-4 lh-1">0</strong>
+              </div>
+            </div>
           </div>
-          <div class="stats-text">
-            <p class="mb-0 text-uppercase text-muted fw-semibold small">Total</p>
-            <strong class="fs-4 lh-1">0</strong>
+
+          <div class="col-6 col-md-4">
+            <div
+              class="favorites d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100"
+            >
+              <div
+                class="stats-icon stat-orange d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0"
+              >
+                <i class="fa-solid fa-star"></i>
+              </div>
+              <div class="stats-text">
+                <p class="mb-0 text-uppercase text-muted fw-semibold small">
+                  Favorites
+                </p>
+                <strong class="fs-4 lh-1">0</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-6 col-md-4">
+            <div
+              class="emergency d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100"
+            >
+              <div
+                class="stats-icon stat-red d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0"
+              >
+                <i class="fa-solid fa-heart-pulse"></i>
+              </div>
+              <div class="stats-text">
+                <p class="mb-0 text-uppercase text-muted fw-semibold small">
+                  Emergency
+                </p>
+                <strong class="fs-4 lh-1">0</strong>
+              </div>
+            </div>
           </div>
         </div>
       </div>
+    </section>
 
-      <div class="col-6 col-md-4">
-        <div class="favorites d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100">
-          <div class="stats-icon stat-orange d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0">
-            <i class="fa-solid fa-star"></i>
+    <section class="contacts-section my-4">
+      <div class="container">
+        <div class="row g-4">
+          <!-- Left Side: Contacts -->
+          <div class="col-lg-8">
+            <!-- Section Header -->
+            <div class="contacts-header mb-3">
+              <h3>All Contacts</h3>
+              <p>Manage and organize your 0 contacts</p>
+            </div>
+
+            <!-- Search Input -->
+            <div class="input-group search-box mb-4">
+              <span class="input-group-text bg-white border-end-0">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </span>
+
+              <input
+                type="text"
+                class="form-control border-start-0"
+                placeholder="Search by name, phone, or email..."
+              />
+            </div>
+
+            <!-- Empty State -->
+            <div
+              class="empty-state d-flex flex-column align-items-center justify-content-center"
+            >
+              <div class="empty-icon">
+                <i class="fa-solid fa-address-book"></i>
+              </div>
+
+              <h6>No contacts found</h6>
+              <p>Click "Add Contact" to get started</p>
+            </div>
           </div>
-          <div class="stats-text">
-            <p class="mb-0 text-uppercase text-muted fw-semibold small">Favorites</p>
-            <strong class="fs-4 lh-1">0</strong>
+
+          <!-- Right Side: Sidebar -->
+          <div class="col-lg-4">
+            <!-- Favorites Card -->
+            <div class="side-card mb-3">
+              <div
+                class="side-card-header favorites-header d-flex align-items-center gap-2"
+              >
+                <div class="side-icon favorites-icon">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div>
+                  <h6>Favorites</h6>
+                  <p>Quick access to starred contacts</p>
+                </div>
+              </div>
+
+              <div class="side-card-body">
+                <p>No favorites yet</p>
+              </div>
+            </div>
+
+            <div class="side-card">
+              <div
+                class="side-card-header emergency-header d-flex align-items-center gap-2"
+              >
+                <div class="side-icon emergency-icon">
+                  <i class="fa-solid fa-heart-pulse"></i>
+                </div>
+
+                <div>
+                  <h6>Emergency</h6>
+                  <p>Important contacts for urgent calls</p>
+                </div>
+              </div>
+
+              <div class="side-card-body">
+                <p>No emergency contacts</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-
-      <div class="col-6 col-md-4">
-        <div class="emergency d-flex align-items-center gap-3 bg-white p-3 rounded-4 shadow-sm border border-light-subtle h-100">
-          <div class="stats-icon stat-red d-flex justify-content-center align-items-center rounded-3 text-white fs-5 flex-shrink-0">
-            <i class="fa-solid fa-heart-pulse"></i>
-          </div>
-          <div class="stats-text">
-            <p class="mb-0 text-uppercase text-muted fw-semibold small">Emergency</p>
-            <strong class="fs-4 lh-1">0</strong>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
+    </section>
 
     <script
       src="https://kit.fontawesome.com/c23c1e844c.js"

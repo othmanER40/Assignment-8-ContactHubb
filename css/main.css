@@ -22,8 +22,63 @@
     border-radius: 25%;
 }
 .stats-icon {
-  width: 48px;   /* Adjust to 52px or 56px if you want it bigger than the screenshot */
+  width: 48px;
   height: 48px;
   background: linear-gradient(135deg, #2563eb, #1d4ed8);
   box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.35);
+}
+.side-card {
+  background: #ffffff;
+  border: 1px solid #f1f5f9;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.side-card-header {
+  padding: 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.side-card-header h6 {
+  margin: 0;
+  font-weight: 700;
+}
+
+.side-card-header p {
+  margin: 0;
+  font-size: 0.75rem;
+  color: #64748b;
+}
+
+.side-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.favorites-icon {
+  background: linear-gradient(135deg, #f59e0b, #ea580c);
+  box-shadow: 0 6px 14px -4px rgba(245, 158, 11, 0.35);
+}
+
+.emergency-icon {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  box-shadow: 0 6px 14px -4px rgba(244, 63, 94, 0.35);
+}
+
+.side-card-body {
+  padding: 24px 16px;
+  text-align: center;
+  color: #94a3b8;
+  font-size: 0.875rem;
+}
+
+.side-card-body p {
+  margin: 0;
 }
