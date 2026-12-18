@@ -21,3 +21,9 @@
     width: 50px;
     border-radius: 25%;
 }
+.stats-icon {
+  width: 48px;   /* Adjust to 52px or 56px if you want it bigger than the screenshot */
+  height: 48px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  box-shadow: 0 8px 16px -4px rgba(37, 99, 235, 0.35);
+}
