@@ -1,0 +1,23 @@
+.logo {
+    width: 45px;
+    height: 45px;
+    background-color: #7138f5;
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(113, 56, 245, 0.25);
+}
+.text-left .navbar-brand {
+    font-size: 18px;
+    font-weight: 700;
+    color: #252538;
+}
+.text-left p {
+    font-size: 11px;
+    color: #777;
+    margin: 2px 0 0;
+}
+.image-nav{
+    height: 50px;
+    width: 50px;
+    border-radius: 25%;
+}
