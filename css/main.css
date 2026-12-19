@@ -1,25 +1,25 @@
 .logo {
-    width: 45px;
-    height: 45px;
-    background-color: #7138f5;
-    color: white;
-    border-radius: 12px;
-    box-shadow: 0 4px 10px rgba(113, 56, 245, 0.25);
+  width: 45px;
+  height: 45px;
+  background-color: #7138f5;
+  color: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(113, 56, 245, 0.25);
 }
 .text-left .navbar-brand {
-    font-size: 18px;
-    font-weight: 700;
-    color: #252538;
+  font-size: 18px;
+  font-weight: 700;
+  color: #252538;
 }
 .text-left p {
-    font-size: 11px;
-    color: #777;
-    margin: 2px 0 0;
+  font-size: 11px;
+  color: #777;
+  margin: 2px 0 0;
 }
-.image-nav{
-    height: 50px;
-    width: 50px;
-    border-radius: 25%;
+.image-nav {
+  height: 50px;
+  width: 50px;
+  border-radius: 25%;
 }
 .stats-icon {
   width: 48px;
@@ -81,4 +81,123 @@
 
 .side-card-body p {
   margin: 0;
+}
+
+
+
+/* Modal Background */
+.contact-modal {
+    display: flex;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  z-index: 1050;
+
+  justify-content: center;
+  align-items: center;
+
+  background-color: rgba(33, 37, 41, 0.65);
+  backdrop-filter: blur(4px);
+  padding: 15px;
+}
+
+/* Modal Box */
+.modal-content-custom {
+  background-color: white;
+  width: 100%;
+  max-width: 480px;
+  max-height: 95vh;
+  overflow-y: auto;
+  border-radius: 16px;
+}
+/* Header */
+.modal-header-custom {
+  padding: 18px 22px;
+  border-bottom: 1px solid #eee;
+}
+
+.modal-header-custom h4 {
+  font-size: 20px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  font-size: 28px;
+  color: #999;
+  cursor: pointer;
+}
+
+/* Body */
+.modal-body-custom {
+  padding: 22px;
+}
+
+/* Profile */
+.profile-icon {
+  width: 90px;
+  height: 90px;
+  background: linear-gradient(135deg, #4295f5, #1764ed);
+  color: white;
+  border-radius: 50%;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 28px;
+}
+
+.profile-upload button {
+  font-size: 13px;
+}
+
+/* Form */
+.modal-body-custom .form-label {
+  font-size: 13px;
+  color: #444;
+  margin-bottom: 6px;
+}
+
+.modal-body-custom .form-label span {
+  color: #e63964;
+}
+
+.modal-body-custom .form-control,
+.modal-body-custom .form-select {
+  min-height: 44px;
+  border-radius: 11px;
+  font-size: 13px;
+  background-color: #fafbfc;
+  box-shadow: none;
+}
+
+.modal-body-custom textarea.form-control {
+  min-height: 62px;
+}
+
+.modal-body-custom .form-control:focus,
+.modal-body-custom .form-select:focus {
+  border-color: #7138f5;
+}
+
+/* Save Button */
+.btn-save {
+  background: linear-gradient(90deg, #792cf4, #5635ed);
+  color: white;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+.btn-save:hover {
+  color: white;
+  opacity: 0.9;
+}
+
+#btnCancel {
+  border-radius: 10px;
 }
