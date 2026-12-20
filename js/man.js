@@ -23,6 +23,7 @@ var contactNotesInput = document.getElementById("contactNotes");
 var favoriteInput = document.getElementById("favorite");
 var emergencyInput = document.getElementById("emergency");
 
+var searchInput = document.getElementById('searchInput');
 
 // ==========================================
 // 2. DATA & INITIALIZATION
@@ -242,6 +243,107 @@ function updateContact(){
   btnUpdate.addEventListener("click", function () {
   contactModal.classList.add("d-none");
   displayContacts()
+  clear()
   localStorage.setItem('contactData',JSON.stringify(contactList))
 });
+}
+function searchContact(){
+    var userText = searchInput.value.trim().toLowerCase()
+    var box = "";
+
+  for (var i = 0; i < contactList.length; i++) {
+    var name = contactList[i].name.toLowerCase();
+    var phone = contactList[i].phone.toLowerCase();
+    var email = contactList[i].email.toLowerCase();
+
+    if (name.includes(userText) || phone.includes(userText) || email.includes(userText))
+{
+    box += `
+<div class="col-12 col-md-6">
+  <div class="contact-card h-100 d-flex flex-column justify-content-between">
+
+    <div>
+      <!-- Card Header: Avatar, Name & Phone -->
+      <div class="contact-card-header d-flex align-items-center gap-3 mb-3">
+        <div class="contact-avatar position-relative flex-shrink-0">
+          <img src="${contactList[i].image}" alt="${contactList[i].name}">
+          ${contactList[i].favorite ? `<span class="avatar-badge badge-fav"><i class="fa-solid fa-star"></i></span>` : ""}
+          ${contactList[i].emergency ? `<span class="avatar-badge badge-emg"><i class="fa-solid fa-heart-pulse"></i></span>` : ""}
+        </div>
+
+        <div class="overflow-hidden">
+          <h5 class="contact-name text-truncate mb-1">${contactList[i].name}</h5>
+          <div class="contact-phone d-flex align-items-center gap-2">
+            <span class="info-icon phone-icon">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <span class="text-truncate">${contactList[i].phone}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Body: Email, Address & Group -->
+      <div class="contact-info d-flex flex-column gap-2 mb-3">
+        ${contactList[i].email ? `
+        <div class="info-item d-flex align-items-center gap-2">
+          <span class="info-icon email-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </span>
+          <span class="text-truncate">${contactList[i].email}</span>
+        </div>` : ""}
+
+        ${contactList[i].address ? `
+        <div class="info-item d-flex align-items-center gap-2">
+          <span class="info-icon address-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+          <span class="text-truncate">${contactList[i].address}</span>
+        </div>` : ""}
+
+        ${contactList[i].group ? `
+        <div class="mt-1">
+          <span class="contact-group">${contactList[i].group}</span>
+        </div>` : ""}
+      </div>
+    </div>
+
+    <!-- Card Footer: Quick Actions -->
+    <div class="contact-card-footer d-flex justify-content-between align-items-center pt-3">
+      
+      <!-- Call & Mail -->
+      <div class="d-flex gap-2">
+        <a href="tel:${contactList[i].phone}" class="action-btn call-btn" title="Call">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+        ${contactList[i].email ? `
+        <a href="mailto:${contactList[i].email}" class="action-btn mail-btn" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>` : ""}
+      </div>
+
+      <!-- Favorite, Emergency, Edit & Delete -->
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="icon-action ${contactList[i].favorite ? "active-fav" : ""}" title="Favorite">
+          <i class="fa-${contactList[i].favorite ? "solid" : "regular"} fa-star"></i>
+        </button>
+        <button type="button" class="icon-action ${contactList[i].emergency ? "active-emg" : ""}" title="Emergency">
+          <i class="fa-${contactList[i].emergency ? "solid" : "regular"} fa-heart"></i>
+        </button>
+        <button type="button" onclick="toUpdate(${i})" class="icon-action edit-btn" title="Edit">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" onclick="deleteContact(${i})" class="icon-action delete-btn" title="Delete">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>`;
+        }
+  }
+  
+  allContactsCard.innerHTML = box;
+  check()
 }
