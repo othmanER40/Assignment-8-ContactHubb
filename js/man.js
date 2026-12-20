@@ -11,6 +11,7 @@ var btnOpenModal = document.getElementById("btnOpenModal");
 var btnCloseModal = document.getElementById("btnCloseModal");
 var btnCancel = document.getElementById("btnCancel");
 var btnSave = document.getElementById("btn-save");
+var btnUpdate = document.getElementById('btn-update');
 
 // Form Inputs
 var contactNameInput = document.getElementById("contactName");
@@ -65,7 +66,11 @@ btnSave.addEventListener("click", function () {
 // ==========================================
 // 4. CORE FUNCTIONS
 // ==========================================
-
+function check(){
+    if(contactList.length !=0){
+        document.querySelector('.empty-state').classList.add('d-none')
+    }
+}
 // Create a new contact object, save it, and refresh the UI
 function addContact() {
   var contactObject = {
@@ -93,84 +98,93 @@ function displayContacts() {
 
   for (var i = 0; i < contactList.length; i++) {
     box += `
-    <div class="col-md-6 col-lg-4">
-      <div class="contact-card">
+<div class="col-12 col-md-6">
+  <div class="contact-card h-100 d-flex flex-column justify-content-between">
 
-        <!-- Card Header: Avatar, Name & Phone -->
-        <div class="contact-card-header d-flex align-items-center gap-3">
-          <div class="contact-avatar">
-            <img src="${contactList[i].image}" alt="${contactList[i].name}">
-            ${contactList[i].favorite ? `<span class="avatar-favorite"><i class="fa-solid fa-star"></i></span>` : ""}
-          </div>
-
-          <div>
-            <h5 class="contact-name">${contactList[i].name}</h5>
-            <div class="contact-phone">
-              <span class="info-icon phone-icon">
-                <i class="fa-solid fa-phone"></i>
-              </span>
-              <span>${contactList[i].phone}</span>
-            </div>
-          </div>
+    <div>
+      <!-- Card Header: Avatar, Name & Phone -->
+      <div class="contact-card-header d-flex align-items-center gap-3 mb-3">
+        <div class="contact-avatar position-relative flex-shrink-0">
+          <img src="${contactList[i].image}" alt="${contactList[i].name}">
+          ${contactList[i].favorite ? `<span class="avatar-badge badge-fav"><i class="fa-solid fa-star"></i></span>` : ""}
+          ${contactList[i].emergency ? `<span class="avatar-badge badge-emg"><i class="fa-solid fa-heart-pulse"></i></span>` : ""}
         </div>
 
-        <!-- Card Body: Email, Address & Group -->
-        <div class="contact-info">
-          <div class="info-item">
-            <span class="info-icon email-icon">
-              <i class="fa-solid fa-envelope"></i>
-            </span>
-            <span>${contactList[i].email}</span>
-          </div>
-
-          <div class="info-item">
-            <span class="info-icon address-icon">
-              <i class="fa-solid fa-location-dot"></i>
-            </span>
-            <span>${contactList[i].address}</span>
-          </div>
-
-          <div class="contact-group">
-            ${contactList[i].group}
-          </div>
-        </div>
-
-        <!-- Card Footer: Quick Actions -->
-        <div class="contact-card-footer d-flex justify-content-between align-items-center">
-          
-          <!-- Call & Mail -->
-          <div class="d-flex gap-2">
-            <button class="action-btn call-btn">
+        <div class="overflow-hidden">
+          <h5 class="contact-name text-truncate mb-1">${contactList[i].name}</h5>
+          <div class="contact-phone d-flex align-items-center gap-2">
+            <span class="info-icon phone-icon">
               <i class="fa-solid fa-phone"></i>
-            </button>
-            <button class="action-btn mail-btn">
-              <i class="fa-solid fa-envelope"></i>
-            </button>
+            </span>
+            <span class="text-truncate">${contactList[i].phone}</span>
           </div>
-
-          <!-- Favorite, Emergency, Edit & Delete -->
-          <div class="d-flex align-items-center gap-3">
-            <button class="action-btn favorite-btn">
-              <i class="fa-solid fa-star"></i>
-            </button>
-            <button class="icon-action">
-              <i class="fa-regular fa-heart"></i>
-            </button>
-            <button class="icon-action">
-              <i class="fa-solid fa-pen"></i>
-            </button>
-            <button class="icon-action delete-btn">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-
         </div>
-
       </div>
-    </div>`;
+
+      <!-- Card Body: Email, Address & Group -->
+      <div class="contact-info d-flex flex-column gap-2 mb-3">
+        ${contactList[i].email ? `
+        <div class="info-item d-flex align-items-center gap-2">
+          <span class="info-icon email-icon">
+            <i class="fa-solid fa-envelope"></i>
+          </span>
+          <span class="text-truncate">${contactList[i].email}</span>
+        </div>` : ""}
+
+        ${contactList[i].address ? `
+        <div class="info-item d-flex align-items-center gap-2">
+          <span class="info-icon address-icon">
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+          <span class="text-truncate">${contactList[i].address}</span>
+        </div>` : ""}
+
+        ${contactList[i].group ? `
+        <div class="mt-1">
+          <span class="contact-group">${contactList[i].group}</span>
+        </div>` : ""}
+      </div>
+    </div>
+
+    <!-- Card Footer: Quick Actions -->
+    <div class="contact-card-footer d-flex justify-content-between align-items-center pt-3">
+      
+      <!-- Call & Mail -->
+      <div class="d-flex gap-2">
+        <a href="tel:${contactList[i].phone}" class="action-btn call-btn" title="Call">
+          <i class="fa-solid fa-phone"></i>
+        </a>
+        ${contactList[i].email ? `
+        <a href="mailto:${contactList[i].email}" class="action-btn mail-btn" title="Email">
+          <i class="fa-solid fa-envelope"></i>
+        </a>` : ""}
+      </div>
+
+      <!-- Favorite, Emergency, Edit & Delete -->
+      <div class="d-flex align-items-center gap-1">
+        <button type="button" class="icon-action ${contactList[i].favorite ? "active-fav" : ""}" title="Favorite">
+          <i class="fa-${contactList[i].favorite ? "solid" : "regular"} fa-star"></i>
+        </button>
+        <button type="button" class="icon-action ${contactList[i].emergency ? "active-emg" : ""}" title="Emergency">
+          <i class="fa-${contactList[i].emergency ? "solid" : "regular"} fa-heart"></i>
+        </button>
+        <button type="button" onclick="toUpdate(${i})" class="icon-action edit-btn" title="Edit">
+          <i class="fa-solid fa-pen"></i>
+        </button>
+        <button type="button" onclick="deleteContact(${i})" class="icon-action delete-btn" title="Delete">
+          <i class="fa-solid fa-trash"></i>
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>`;
+
   }
 
   allContactsCard.innerHTML = box;
+  check()
 }
 
 // Reset all modal form inputs back to empty/unchecked
@@ -184,4 +198,50 @@ function clear() {
 
   favoriteInput.checked = false;
   emergencyInput.checked = false;
+}
+
+// delete Contact
+function deleteContact(index){
+    contactList.splice(index,1)
+    displayContacts()
+    localStorage.setItem('contactData',JSON.stringify(contactList))
+
+}
+var updatedIndex = 0
+// prepearing the update
+function toUpdate(index) {
+    updatedIndex = index
+    contactModal.classList.remove("d-none");
+
+    contactNameInput.value = contactList[index].name;
+    contactPhoneInput.value = contactList[index].phone;
+    contactEmailInput.value = contactList[index].email;
+    contactAddressInput.value = contactList[index].address;
+    contactGroupInput.value = contactList[index].group;
+    contactNotesInput.value = contactList[index].notes;
+
+    favoriteInput.checked = contactList[index].favorite;
+    emergencyInput.checked = contactList[index].emergency;
+    btnUpdate.classList.remove('d-none')
+    btnSave.classList.add('d-none')
+    console.log(index)
+}
+function updateContact(){
+  var contactObject = {
+    name: contactNameInput.value,
+    phone: contactPhoneInput.value,
+    email: contactEmailInput.value,
+    address: contactAddressInput.value,
+    group: contactGroupInput.value,
+    notes: contactNotesInput.value,
+    image: "images/image.png",
+    favorite: favoriteInput.checked,
+    emergency: emergencyInput.checked,
+  };
+  contactList.splice(updatedIndex,1,contactObject)
+  btnUpdate.addEventListener("click", function () {
+  contactModal.classList.add("d-none");
+  displayContacts()
+  localStorage.setItem('contactData',JSON.stringify(contactList))
+});
 }
