@@ -205,18 +205,28 @@
 
     <!-- Modal Body -->
     <div class="modal-body-custom">
+<!-- Profile Image -->
+<div class="profile-upload d-flex flex-column align-items-center mb-4">
+  <div class="profile-icon overflow-hidden">
+    <i class="fa-solid fa-user" id="profileIconPlaceholder"></i>
+    <img id="profilePreview" class="w-100 h-100 object-fit-cover d-none" alt="Contact preview" />
+  </div>
 
-      <!-- Profile Image -->
-      <div class="profile-upload d-flex flex-column align-items-center mb-4">
-        <div class="profile-icon">
-          <i class="fa-solid fa-user"></i>
-        </div>
+  <!-- Hidden file input -->
+  <input
+    type="file"
+    id="contactImage"
+    accept="image/*"
+    class="d-none"
+  />
 
-        <button class="btn btn-light mt-2" type="button">
-          <i class="fa-solid fa-camera"></i>
-          Change Photo
-        </button>
-      </div>
+  <!-- Label styled as your button -->
+  <label for="contactImage" class="btn btn-light mt-2 mb-0" style="cursor: pointer;">
+    <i class="fa-solid fa-camera"></i>
+    Change Photo
+  </label>
+</div>
+
 
       <!-- Contact Form -->
       <form id="contactForm">

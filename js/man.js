@@ -22,7 +22,7 @@ var contactGroupInput = document.getElementById("contactGroup");
 var contactNotesInput = document.getElementById("contactNotes");
 var favoriteInput = document.getElementById("favorite");
 var emergencyInput = document.getElementById("emergency");
-
+var imageInput = document.getElementById('contactImage')
 var searchInput = document.getElementById('searchInput');
 
 // ==========================================
@@ -81,8 +81,7 @@ function addContact() {
     address: contactAddressInput.value,
     group: contactGroupInput.value,
     notes: contactNotesInput.value,
-    image: "images/image.png",
-    favorite: favoriteInput.checked,
+    image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : "./images/image.png",    favorite: favoriteInput.checked,
     emergency: emergencyInput.checked,
   };
 
@@ -91,6 +90,9 @@ function addContact() {
 
   displayContacts();
   clear();
+  console.log("Selected file:", imageInput.files[0]);
+console.log("Saved path:", contactObject.image);
+
 }
 
 // Render all contacts from contactList into the DOM
