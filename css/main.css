@@ -378,3 +378,82 @@
   background: #fff1f2;
   color: #e11d48;
 }
+/* Header Tints */
+.favorites-header {
+  background-color: #fffbeb;
+}
+
+.emergency-header {
+  background-color: #fff5f5;
+}
+
+.side-card-body {
+  padding: 14px;
+}
+
+/* Individual Contact Row inside Favorites / Emergency */
+.mini-contact-item {
+  background-color: #f8fafc;
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Blue Initial Avatar Box */
+.mini-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.mini-contact-name {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #0f172a;
+  margin: 0;
+}
+
+.mini-contact-phone {
+  font-size: 0.8rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* Call Buttons */
+.mini-call-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.mini-call-btn:hover {
+  transform: scale(1.06);
+}
+
+.mini-call-emergency {
+  background-color: #ffe4e6;
+  color: #e11d48;
+}
+
+.mini-call-favorite {
+  background-color: #fef3c7;
+  color: #d97706;
+}

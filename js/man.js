@@ -22,8 +22,16 @@ var contactGroupInput = document.getElementById("contactGroup");
 var contactNotesInput = document.getElementById("contactNotes");
 var favoriteInput = document.getElementById("favorite");
 var emergencyInput = document.getElementById("emergency");
-var imageInput = document.getElementById('contactImage')
+var imageInput = document.getElementById('contactImage');
 var searchInput = document.getElementById('searchInput');
+
+// Stats & Sidebar Containers
+var totalContactEl = document.querySelector(".total-contact");
+var favoritesList = document.getElementById("favoritesList");
+var emergencyList = document.getElementById("emergencyList");
+var favoriteCountEl = document.querySelector(".favorite-count");
+var emergencyCountEl = document.querySelector(".emergency-count");
+
 
 // ==========================================
 // 2. DATA & INITIALIZATION
@@ -67,12 +75,15 @@ btnSave.addEventListener("click", function () {
 // ==========================================
 // 4. CORE FUNCTIONS
 // ==========================================
+
+// Hide empty state message if at least one contact exists
 function check(){
     if(contactList.length !=0){
         document.querySelector('.empty-state').classList.add('d-none')
     }
 }
-// Create a new contact object, save it, and refresh the UI
+
+// Create a new contact object, save it to localStorage, and refresh the UI
 function addContact() {
   var contactObject = {
     name: contactNameInput.value,
@@ -81,7 +92,8 @@ function addContact() {
     address: contactAddressInput.value,
     group: contactGroupInput.value,
     notes: contactNotesInput.value,
-    image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : "./images/image.png",    favorite: favoriteInput.checked,
+    image: imageInput.files[0] ? "./images/" + imageInput.files[0].name : "./images/image.png",
+    favorite: favoriteInput.checked,
     emergency: emergencyInput.checked,
   };
 
@@ -90,12 +102,13 @@ function addContact() {
 
   displayContacts();
   clear();
-  console.log("Selected file:", imageInput.files[0]);
-console.log("Saved path:", contactObject.image);
 
+  // Debug logs for image file selection
+  console.log("Selected file:", imageInput.files[0]);
+  console.log("Saved path:", contactObject.image);
 }
 
-// Render all contacts from contactList into the DOM
+// Render all contacts from contactList into the main grid and update counters/sidebar
 function displayContacts() {
   var box = "";
 
@@ -183,12 +196,72 @@ function displayContacts() {
 
   </div>
 </div>`;
-
   }
 
   allContactsCard.innerHTML = box;
-  check()
+  totalContactEl.textContent = contactList.length;
+  displaySideCards();
+  check();
 }
+
+// Render Favorites & Emergency sidebar cards and update their stat counters
+function displaySideCards() {
+  var favBox = "";
+  var emgBox = "";
+  var favCount = 0;
+  var emgCount = 0;
+
+  for (var i = 0; i < contactList.length; i++) {
+    var contact = contactList[i];
+    // Extract first letter of contact name for the avatar initial
+    var initial = contact.name ? contact.name.trim().charAt(0).toUpperCase() : "?";
+
+    // Add to Favorites card if checked
+    if (contact.favorite) {
+      favCount++;
+      favBox += `
+        <div class="mini-contact-item">
+          <div class="d-flex align-items-center gap-3 overflow-hidden">
+            <div class="mini-avatar">${initial}</div>
+            <div class="overflow-hidden">
+              <h6 class="mini-contact-name text-truncate">${contact.name}</h6>
+              <p class="mini-contact-phone text-truncate">${contact.phone}</p>
+            </div>
+          </div>
+          <a href="tel:${contact.phone}" class="mini-call-btn mini-call-favorite" title="Call">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>`;
+    }
+
+    // Add to Emergency card if checked
+    if (contact.emergency) {
+      emgCount++;
+      emgBox += `
+        <div class="mini-contact-item">
+          <div class="d-flex align-items-center gap-3 overflow-hidden">
+            <div class="mini-avatar">${initial}</div>
+            <div class="overflow-hidden">
+              <h6 class="mini-contact-name text-truncate">${contact.name}</h6>
+              <p class="mini-contact-phone text-truncate">${contact.phone}</p>
+            </div>
+          </div>
+          <a href="tel:${contact.phone}" class="mini-call-btn mini-call-emergency" title="Call">
+            <i class="fa-solid fa-phone"></i>
+          </a>
+        </div>`;
+    }
+  }
+
+  // Fallback to empty state message if no contacts match
+  favoritesList.innerHTML = favBox || `<p class="text-center text-muted mb-0">No favorites yet</p>`;
+  emergencyList.innerHTML = emgBox || `<p class="text-center text-muted mb-0">No emergency contacts</p>`;
+
+  // Update the top stat counters
+  favoriteCountEl.textContent = favCount;
+  emergencyCountEl.textContent = emgCount;
+}
+
 
 // Reset all modal form inputs back to empty/unchecked
 function clear() {
@@ -203,15 +276,17 @@ function clear() {
   emergencyInput.checked = false;
 }
 
-// delete Contact
+// Delete a contact by index, re-render the UI, and update localStorage
 function deleteContact(index){
     contactList.splice(index,1)
     displayContacts()
     localStorage.setItem('contactData',JSON.stringify(contactList))
-
 }
+
+// Track which contact index is currently being edited
 var updatedIndex = 0
-// prepearing the update
+
+// Open modal and populate form fields with the selected contact's data
 function toUpdate(index) {
     updatedIndex = index
     contactModal.classList.remove("d-none");
@@ -225,10 +300,14 @@ function toUpdate(index) {
 
     favoriteInput.checked = contactList[index].favorite;
     emergencyInput.checked = contactList[index].emergency;
+
+    // Show Update button and hide Save button
     btnUpdate.classList.remove('d-none')
     btnSave.classList.add('d-none')
     console.log(index)
 }
+
+// Replace the selected contact object with updated form values
 function updateContact(){
   var contactObject = {
     name: contactNameInput.value,
@@ -242,25 +321,28 @@ function updateContact(){
     emergency: emergencyInput.checked,
   };
   contactList.splice(updatedIndex,1,contactObject)
+
+  // Close modal, re-render, clear form, and save to localStorage on Update click
   btnUpdate.addEventListener("click", function () {
-  contactModal.classList.add("d-none");
-  displayContacts()
-  clear()
-  localStorage.setItem('contactData',JSON.stringify(contactList))
-});
+    contactModal.classList.add("d-none");
+    displayContacts()
+    clear()
+    localStorage.setItem('contactData',JSON.stringify(contactList))
+  });
 }
+
+// Filter and render contacts matching the search input by name, phone, or email
 function searchContact(){
-    var userText = searchInput.value.trim().toLowerCase()
-    var box = "";
+  var userText = searchInput.value.trim().toLowerCase()
+  var box = "";
 
   for (var i = 0; i < contactList.length; i++) {
     var name = contactList[i].name.toLowerCase();
     var phone = contactList[i].phone.toLowerCase();
     var email = contactList[i].email.toLowerCase();
 
-    if (name.includes(userText) || phone.includes(userText) || email.includes(userText))
-{
-    box += `
+    if (name.includes(userText) || phone.includes(userText) || email.includes(userText)) {
+      box += `
 <div class="col-12 col-md-6">
   <div class="contact-card h-100 d-flex flex-column justify-content-between">
 
@@ -343,9 +425,9 @@ function searchContact(){
 
   </div>
 </div>`;
-        }
+    }
   }
   
   allContactsCard.innerHTML = box;
-  check()
+  check();
 }

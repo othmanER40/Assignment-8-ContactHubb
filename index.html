@@ -60,7 +60,7 @@
                 <p class="mb-0 text-uppercase text-muted fw-semibold small">
                   Total
                 </p>
-                <strong class="fs-4 lh-1">0</strong>
+                <strong class="fs-4 lh-1 total-contact">0</strong>
               </div>
             </div>
           </div>
@@ -78,7 +78,7 @@
                 <p class="mb-0 text-uppercase text-muted fw-semibold small">
                   Favorites
                 </p>
-                <strong class="fs-4 lh-1">0</strong>
+                <strong class="fs-4 lh-1 favorite-count">0</strong>
               </div>
             </div>
           </div>
@@ -96,7 +96,7 @@
                 <p class="mb-0 text-uppercase text-muted fw-semibold small">
                   Emergency
                 </p>
-                <strong class="fs-4 lh-1">0</strong>
+                <strong class="fs-4 lh-1 emergency-count">0</strong>
               </div>
             </div>
           </div>
@@ -141,47 +141,55 @@
               <h6>No contacts found</h6>
               <p>Click "Add Contact" to get started</p>
             </div>
-  <div class="row g-3" id="allContactsCard"></div>
+            <div class="row g-3" id="allContactsCard"></div>
           </div>
 
+          <!-- Right Side: Sidebar -->
           <!-- Right Side: Sidebar -->
           <div class="col-lg-4">
             <!-- Favorites Card -->
             <div class="side-card mb-3">
               <div
-                class="side-card-header favorites-header d-flex align-items-center gap-2"
+                class="side-card-header favorites-header d-flex align-items-center gap-3"
               >
                 <div class="side-icon favorites-icon">
                   <i class="fa-solid fa-star"></i>
                 </div>
-
                 <div>
-                  <h6>Favorites</h6>
-                  <p>Quick access to starred contacts</p>
+                  <h6 class="mb-0 fw-bold">Favorites</h6>
+                  <p class="mb-0 text-muted small">
+                    Quick access to starred contacts
+                  </p>
                 </div>
               </div>
-
-              <div class="side-card-body">
-                <p>No favorites yet</p>
+              <div
+                class="side-card-body d-flex flex-column gap-2"
+                id="favoritesList"
+              >
+                <p class="text-center text-muted mb-0">No favorites yet</p>
               </div>
             </div>
 
+            <!-- Emergency Card -->
             <div class="side-card">
               <div
-                class="side-card-header emergency-header d-flex align-items-center gap-2"
+                class="side-card-header emergency-header d-flex align-items-center gap-3"
               >
                 <div class="side-icon emergency-icon">
                   <i class="fa-solid fa-heart-pulse"></i>
                 </div>
-
                 <div>
-                  <h6>Emergency</h6>
-                  <p>Important contacts for urgent calls</p>
+                  <h6 class="mb-0 fw-bold">Emergency</h6>
+                  <p class="mb-0 text-muted small">
+                    Important contacts for urgent calls
+                  </p>
                 </div>
               </div>
-
-              <div class="side-card-body">
-                <p>No emergency contacts</p>
+              <div
+                class="side-card-body d-flex flex-column gap-2"
+                id="emergencyList"
+              >
+                <p class="text-center text-muted mb-0">No emergency contacts</p>
               </div>
             </div>
           </div>
@@ -189,124 +197,173 @@
       </div>
     </section>
 
-
-<!-- Modal -->
-<div class="contact-modal d-none" id="contactModal">
-
-  <div class="modal-content-custom">
-
-    <!-- Modal Header -->
-    <div class="modal-header-custom d-flex justify-content-between align-items-center">
-      <h4>Add New Contact</h4>
-      <button type="button" class="close-btn" id="btnCloseModal">
-        &times;
-      </button>
-    </div>
-
-    <!-- Modal Body -->
-    <div class="modal-body-custom">
-<!-- Profile Image -->
-<div class="profile-upload d-flex flex-column align-items-center mb-4">
-  <div class="profile-icon overflow-hidden">
-    <i class="fa-solid fa-user" id="profileIconPlaceholder"></i>
-    <img id="profilePreview" class="w-100 h-100 object-fit-cover d-none" alt="Contact preview" />
-  </div>
-
-  <!-- Hidden file input -->
-  <input
-    type="file"
-    id="contactImage"
-    accept="image/*"
-    class="d-none"
-  />
-
-  <!-- Label styled as your button -->
-  <label for="contactImage" class="btn btn-light mt-2 mb-0" style="cursor: pointer;">
-    <i class="fa-solid fa-camera"></i>
-    Change Photo
-  </label>
-</div>
-
-
-      <!-- Contact Form -->
-      <form id="contactForm">
-
-<div class="mb-3">
-  <label class="form-label">Full Name <span>*</span></label>
-  <input type="text" id="contactName" class="form-control" placeholder="Enter full name" required>
-</div>
-
-<div class="mb-3">
-  <label class="form-label">Phone Number <span>*</span></label>
-  <input type="tel" id="contactPhone" class="form-control" placeholder="e.g., 01012345678" required>
-</div>
-
-<div class="mb-3">
-  <label class="form-label">Email Address</label>
-  <input type="email" id="contactEmail" class="form-control" placeholder="name@example.com">
-</div>
-
-<div class="mb-3">
-  <label class="form-label">Address</label>
-  <input type="text" id="contactAddress" class="form-control" placeholder="Enter address">
-</div>
-
-<div class="mb-3">
-  <label class="form-label">Group</label>
-  <select id="contactGroup" class="form-select">
-    <option value="">Select a group</option>
-    <option>Family</option>
-    <option>Friends</option>
-    <option>Work</option>
-    <option>School</option>
-  </select>
-</div>
-
-<div class="mb-3">
-  <label class="form-label">Notes</label>
-  <textarea id="contactNotes" class="form-control" rows="2" placeholder="Add notes about this contact"></textarea>
-</div>
-
-
-        <!-- Checkboxes -->
-        <div class="d-flex gap-3 mb-4 flex-wrap">
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="favorite">
-            <label class="form-check-label" for="favorite">
-              ⭐ Favorite
-            </label>
-          </div>
-
-          <div class="form-check">
-            <input class="form-check-input" type="checkbox" id="emergency">
-            <label class="form-check-label" for="emergency">
-              ❤️ Emergency
-            </label>
-          </div>
-        </div>
-
-        <!-- Footer Buttons -->
-        <div class="d-flex gap-2">
-          <button type="button" class="btn btn-light flex-fill" id="btnCancel">
-            Cancel
+    <!-- Modal -->
+    <div class="contact-modal d-none" id="contactModal">
+      <div class="modal-content-custom">
+        <!-- Modal Header -->
+        <div
+          class="modal-header-custom d-flex justify-content-between align-items-center"
+        >
+          <h4>Add New Contact</h4>
+          <button type="button" class="close-btn" id="btnCloseModal">
+            &times;
           </button>
-
-<button type="button" class="btn btn-save flex-fill" id="btn-save" onclick="addContact()">
-  <i class="fa-solid fa-check"></i>
-  Save Contact
-</button>
-
-<button type="button" class="btn btn-save flex-fill d-none" id="btn-update" onclick="updateContact()">
-  <i class="fa-solid fa-pen"></i>
-  Update Contact
-</button>
         </div>
 
-      </form>
-    </div>
+        <!-- Modal Body -->
+        <div class="modal-body-custom">
+          <!-- Profile Image -->
+          <div
+            class="profile-upload d-flex flex-column align-items-center mb-4"
+          >
+            <div class="profile-icon overflow-hidden">
+              <i class="fa-solid fa-user" id="profileIconPlaceholder"></i>
+              <img
+                id="profilePreview"
+                class="w-100 h-100 object-fit-cover d-none"
+                alt="Contact preview"
+              />
+            </div>
 
-  </div>
-</div>
+            <!-- Hidden file input -->
+            <input
+              type="file"
+              id="contactImage"
+              accept="image/*"
+              class="d-none"
+            />
+
+            <!-- Label styled as your button -->
+            <label
+              for="contactImage"
+              class="btn btn-light mt-2 mb-0"
+              style="cursor: pointer"
+            >
+              <i class="fa-solid fa-camera"></i>
+              Change Photo
+            </label>
+          </div>
+
+          <!-- Contact Form -->
+          <form id="contactForm">
+            <div class="mb-3">
+              <label class="form-label">Full Name <span>*</span></label>
+              <input
+                type="text"
+                id="contactName"
+                class="form-control"
+                placeholder="Enter full name"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Phone Number <span>*</span></label>
+              <input
+                type="tel"
+                id="contactPhone"
+                class="form-control"
+                placeholder="e.g., 01012345678"
+                required
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                id="contactEmail"
+                class="form-control"
+                placeholder="name@example.com"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Address</label>
+              <input
+                type="text"
+                id="contactAddress"
+                class="form-control"
+                placeholder="Enter address"
+              />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Group</label>
+              <select id="contactGroup" class="form-select">
+                <option value="">Select a group</option>
+                <option>Family</option>
+                <option>Friends</option>
+                <option>Work</option>
+                <option>School</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Notes</label>
+              <textarea
+                id="contactNotes"
+                class="form-control"
+                rows="2"
+                placeholder="Add notes about this contact"
+              ></textarea>
+            </div>
+
+            <!-- Checkboxes -->
+            <div class="d-flex gap-3 mb-4 flex-wrap">
+              <div class="form-check">
+                <input class="form-check-input" type="checkbox" id="favorite" />
+                <label class="form-check-label" for="favorite">
+                  ⭐ Favorite
+                </label>
+              </div>
+
+              <div class="form-check">
+                <input
+                  class="form-check-input"
+                  type="checkbox"
+                  id="emergency"
+                />
+                <label class="form-check-label" for="emergency">
+                  ❤️ Emergency
+                </label>
+              </div>
+            </div>
+
+            <!-- Footer Buttons -->
+            <div class="d-flex gap-2">
+              <button
+                type="button"
+                class="btn btn-light flex-fill"
+                id="btnCancel"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-save flex-fill"
+                id="btn-save"
+                onclick="addContact()"
+              >
+                <i class="fa-solid fa-check"></i>
+                Save Contact
+              </button>
+
+              <button
+                type="button"
+                class="btn btn-save flex-fill d-none"
+                id="btn-update"
+                onclick="updateContact()"
+              >
+                <i class="fa-solid fa-pen"></i>
+                Update Contact
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
 
     <script
       src="https://kit.fontawesome.com/c23c1e844c.js"
